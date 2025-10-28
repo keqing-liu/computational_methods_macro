@@ -19,7 +19,7 @@ However, I start to improve some part of efficiency in coding starting from **ti
 The original codes are in MATLAB, but I am also working on the Python version so that people who use Python to write codes.
 
 
-## Soltuion Methods
+## Solution Methods
 
 The project demonstrates how to solve the same textbook RBC model using:
 
