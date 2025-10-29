@@ -63,36 +63,36 @@ G.k_max = SS.kss*(1+G.cover_grid);
 tic
 
 % for multinode_step = 1:listSize
+   
+G.node_num = nodeSizeList;
+G.M = G.node_num*G.shock_num;  % 一个等式对应的需要求解的theta的数量
     
-    G.node_num = nodeSizeList;
-    G.M = G.node_num*G.shock_num;  % 一个等式对应的需要求解的theta的数量
-    
-    % Find Zeros of the Chebychev Polynomial on order 4, negative sign: 为了从小到大排列
-    G.ZC = -cos((2*(1:G.node_num)'-1)*pi/(2*G.node_num));
+% Find Zeros of the Chebychev Polynomial on order 4, negative sign: 为了从小到大排列
+G.ZC = -cos((2*(1:G.node_num)'-1)*pi/(2*G.node_num));
 
-    % Define Chebychev polynomials
-    G.T_k = ones(G.node_num,G.node_num);
-    G.T_k(:,2) = G.ZC;
+% Define Chebychev polynomials
+G.T_k = ones(G.node_num,G.node_num);
+G.T_k(:,2) = G.ZC;
 
-    for i1 = 3:G.node_num
-        G.T_k(:,i1) = 2*G.ZC.*G.T_k(:,i1-1)-G.T_k(:,i1-2);
-    end
+for i1 = 3:G.node_num
+    G.T_k(:,i1) = 2*G.ZC.*G.T_k(:,i1-1)-G.T_k(:,i1-2);
+end
 
-        % Project collocation points in the K space
-        G.grid_k = ((G.ZC+1)*(G.k_max-G.k_min))/2+G.k_min;
+% Project collocation points in the K space
+G.grid_k = ((G.ZC+1)*(G.k_max-G.k_min))/2+G.k_min;
 
-        % Initial Guess for Chebyshev coefficients
-          ttheta_guess = zeros(2*G.M,1);
-            for z_index = 1:G.shock_num
-                ttheta_guess((z_index-1)*G.node_num+1)   = SS.vss;
-                ttheta_guess((z_index-1)*G.node_num+G.M+1) = SS.lss;
-            end
+% Initial Guess for Chebyshev coefficients
+ttheta_guess = zeros(2*G.M,1);
+for z_index = 1:G.shock_num
+    ttheta_guess((z_index-1)*G.node_num+1)   = SS.vss;
+    ttheta_guess((z_index-1)*G.node_num+G.M+1) = SS.lss;
+end
     
 % 1 - 20 个theta是V前面的系数，21-40是l前面的系数，每四个一组，第一个是稳态对应的theta
 
 
-        % Solve for Chebyshev coefficients
-        ttheta = residual_fcn(P,G,ttheta_guess);
+% Solve for Chebyshev coefficients
+ttheta = residual_fcn(P,G,ttheta_guess);
         
 % end
 
@@ -110,4 +110,3 @@ toc
 
 % Decision Rules
 
-% Euler Equation Error on the Grid

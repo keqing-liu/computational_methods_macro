@@ -1,12 +1,7 @@
-
 ### Assignment 2
 
-1. Edit the original code ```chebyshev.m```, finish the code for solving the stochastic growth model by projection methods (Chebyshev polynomials) to find the decision rules for consumption $C_t$, output $Y_t$, and the next period capital $K_{t+1}$. Plot these solutions for the state space region of $[75\% \bar{K}, 125\% \bar{K}]$ and for different technology nodes $\{Z_1, Z_2, Z_3, Z_4, Z_5 \}$ (one variable each in separate figures).
+1.  Use **DYNARE** to solve the same RBC model (see details in Projection method slides) by using both first-order and second-order perturbation approximations. Plot the policy functions for consumption for $Z_t = 0$ over the state space region $K_t \in [0.8\bar{K}, 1.2\bar{K}]$ on the same graph. Also, plot the policy function for labor in another figure.
 
-2. Change the original code ```chebyshev.m``` so that it can achieve the following function: It solves the coefficients for 3rd-order Chebyshev polynomials first (which is what the current code does), and then use the solution as input to solve the coefficients for 14th-order Chebyshev polynomials. Specifically, solve the coefficients of $\theta^{V,j}_i$ and $\theta^{l,j}_i$ for
-$$
-V^j(K_t| \theta^{V,j}) = \sum_{i = 0}^{14} \theta_i^{V,j} T_i(K_t), \quad  l^j(K_t| \theta^{l,j}) = \sum_{i = 0}^{14} \theta_i^{l,j} T_i(K_t).
-$$
+2.  Modify the original code **`chebyshev.m`** (and potentially **`residual_fcn.m`**) to solve for the same RBC model using projection methods (Chebyshev polynomials with orthogonal collocation). Use 5th-order Chebyshev polynomials to find the decision rules for labor \( $L_t$ \) and consumption \( $C_t$ \). Plot these solutions for the state space region $[80\%\bar{K}, 120\%\bar{K}]$ across the different technology nodes $\{Z_1, Z_2, Z_3, Z_4, Z_5\}$. Plot each variable in a separate figure. Then, adapt the original code **`chebyshev.m`** for solving the same RBC model by projection methods. But this time, use a 5th-order Chebyshev polynomial and configure the solver so that the residuals are zero when capital is \( $0.8\bar{K}, 0.9\bar{K}, \bar{K}, 1.1\bar{K}, 1.2\bar{K}$ \). Plot the policy functions of consumption and labor over the state space region $[80\%\bar{K}, 120\%\bar{K}]$ and compare the resulting solutions  with those under orthogonal collocation.
 
-3. Calculate and compare the Euler error for the state space region of $[75\% \bar{K}, 125\% \bar{K}]$ for the solutions of 3rd-order and 14th-order Chebyshev polynomials by the projection method with orthogonal collocation.
-
+3.  **(Extra Question! HELP!!)** Modify the code **`residual_fcn.m`** to solve the model without explicitly solving for \($\theta^V$\).
